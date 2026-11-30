@@ -26,7 +26,7 @@ def _anndata_groupby(
 
 def compute_log_ratios(
     adata: AnnData,
-    pseudocount: float = 0.,
+    pseudocount: float = 1.,
     volume_column: Optional[str] = None,
     growth_column: Optional[str] = None,
     growth_type: Literal["density", "generations"] = "density",
