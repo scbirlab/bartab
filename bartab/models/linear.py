@@ -97,7 +97,7 @@ class WLSModel(LinearModel):
         pseudocount: float = .5,
         groups: Optional[ArrayLike] = None
     ) -> np.ndarray:
-        raw = raw + pseudocount
+        raw = np.nan_to_num(raw, nan=0) + pseudocount
         dispersion = _estimate_dispersion_mom(
             raw,
             groups,
