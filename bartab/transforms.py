@@ -26,7 +26,7 @@ def _anndata_groupby(
 
 def compute_log_ratios(
     adata: AnnData,
-    pseudocount: float = 0.,
+    pseudocount: float = 1.,
     volume_column: Optional[str] = None,
     growth_column: Optional[str] = None,
     growth_type: Literal["density", "generations"] = "density",
@@ -41,7 +41,13 @@ def compute_log_ratios(
                      with optional volume correction for adaptive sampling.
     
     """
-    X = adata.X + pseudocount  # (n_strains, n_samples)
+    X = adata.X  # (n_strains, n_samples)
+    
+    if pseudocount != 0:
+        print_err(f"[INFO] Adding pseudocount of {pseudocount}")
+        X = np.nan_to_num(X, nan=0) + pseudocount
+    else:
+        print_err(f"[INFO] No pseudocount added")
 
     t0_mask  = adata.var["__is_t0__"].values         # (n_samples,)
     ref_mask = adata.obs["__is_reference__"].values   # (n_strains,)
